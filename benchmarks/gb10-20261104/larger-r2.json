@@ -1,0 +1,721 @@
+{
+  "schema_version": 1,
+  "status": "ok",
+  "created_at_utc": "2026-11-05T06:09:28.175788+00:00",
+  "source": {
+    "commit": "70da1bc7eb31c2744fdd759ea620643a227b9575",
+    "dirty": false
+  },
+  "fixture": {
+    "frames": 128,
+    "angles": 9,
+    "rows": 8,
+    "cols": 32,
+    "samples": 512,
+    "elev_planes": 25,
+    "seed": 3
+  },
+  "settings": {
+    "chunks": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "warmups": 2,
+    "repeats": 7
+  },
+  "cases": [
+    {
+      "n_chunks": 1,
+      "effective_chunks": 1,
+      "fixture": {
+        "parameters": {
+          "frames": 128,
+          "angles": 9,
+          "rows": 8,
+          "cols": 32,
+          "samples": 512,
+          "elev_planes": 25,
+          "seed": 3
+        },
+        "iq_shape": [
+          128,
+          9,
+          8,
+          32,
+          512
+        ],
+        "iq_dtype": "complex64",
+        "iq_bytes": 1207959552,
+        "iq_sha256": "d05a59db9feab6bc187d15a53a8fdac87fb7f7672792a9f168ae6392ca907b0c",
+        "grid_shape_z_elev_x": [
+          32,
+          25,
+          86
+        ],
+        "config": {
+          "sampling_rate_hz": 20000000.0,
+          "tx_freq_hz": 5000000.0,
+          "speed_of_sound_m_s": 1540.0,
+          "start_depth_m": 0.005,
+          "end_depth_m": 0.01,
+          "rx_offset_s": 0.0,
+          "rx_el_bf_time_offset_s": 0.0,
+          "element_pitch_x_m": 0.000208,
+          "element_pitch_y_m": 0.001664,
+          "ana_mux": false,
+          "num_elev_planes": 25,
+          "row_index": -1,
+          "mean_subtract_channels": false,
+          "large_fov": false,
+          "xlarge_fov": false,
+          "z_coarseness": 1.0,
+          "x_coarseness": 1.0,
+          "f_number": 2.0,
+          "y_offset": 0.0,
+          "y_tilt_angle_deg": 0.0,
+          "tx_az_half_aperture": 32,
+          "elev_switch_matrix_mode": 0,
+          "en_saturation": true,
+          "num_noise_loops": 0
+        }
+      },
+      "output_shape_frames_elev_z_x": [
+        128,
+        25,
+        32,
+        86
+      ],
+      "output_dtype": "complex64",
+      "warmup_seconds": [
+        1.1314980550087057,
+        0.23801907600136474
+      ],
+      "repeat_seconds": [
+        0.2363573539769277,
+        0.23759900202276185,
+        0.23769640899263322,
+        0.23728585400385782,
+        0.23853074997896329,
+        0.23776485602138564,
+        0.23672562203137204
+      ],
+      "median_seconds": 0.23759900202276185,
+      "memory": {
+        "cupy_pool_live_peak_bytes": 1486394880,
+        "cupy_pool_reserved_peak_bytes": 1493079552,
+        "cupy_pool_live_after_bytes": 0,
+        "cupy_pool_reserved_after_bytes": 1493079552,
+        "process_peak_rss_bytes": 5053411328
+      },
+      "status": "ok",
+      "pid": 2754792,
+      "environment": {
+        "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+        "python": "3.12.12 | packaged by conda-forge | (main, Oct 22 2025, 23:16:53) [GCC 14.3.0]",
+        "packages": {
+          "ultratrace-ulm-pipeline": "0.1.0",
+          "numpy": "2.5.0",
+          "scipy": "1.18.0",
+          "mach-beamform": "0.2.1",
+          "torch": null
+        },
+        "cupy_version": "14.2.0",
+        "cuda_runtime_version": 13020,
+        "cuda_driver_version": 13000,
+        "device": {
+          "ordinal": 0,
+          "name": "NVIDIA GB10",
+          "total_memory_bytes": 128450940928,
+          "compute_capability": [
+            12,
+            1
+          ]
+        },
+        "environment": {
+          "CUDA_VISIBLE_DEVICES": null,
+          "CUPY_GPU_MEMORY_LIMIT": null,
+          "CUPY_CACHE_DIR": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null
+        }
+      },
+      "diagnostics": {
+        "stdout": "",
+        "stderr": ""
+      },
+      "comparison": {
+        "passed": true,
+        "rtol": 2e-06,
+        "atol": 1e-06,
+        "reference_max_abs": 68.5662612915039,
+        "atol_effective": 0.0006866626129150391,
+        "max_absolute_error": 1.5325697593677708e-05,
+        "relative_l2_error": 1.1778853237551507e-07
+      }
+    },
+    {
+      "n_chunks": 2,
+      "effective_chunks": 2,
+      "fixture": {
+        "parameters": {
+          "frames": 128,
+          "angles": 9,
+          "rows": 8,
+          "cols": 32,
+          "samples": 512,
+          "elev_planes": 25,
+          "seed": 3
+        },
+        "iq_shape": [
+          128,
+          9,
+          8,
+          32,
+          512
+        ],
+        "iq_dtype": "complex64",
+        "iq_bytes": 1207959552,
+        "iq_sha256": "d05a59db9feab6bc187d15a53a8fdac87fb7f7672792a9f168ae6392ca907b0c",
+        "grid_shape_z_elev_x": [
+          32,
+          25,
+          86
+        ],
+        "config": {
+          "sampling_rate_hz": 20000000.0,
+          "tx_freq_hz": 5000000.0,
+          "speed_of_sound_m_s": 1540.0,
+          "start_depth_m": 0.005,
+          "end_depth_m": 0.01,
+          "rx_offset_s": 0.0,
+          "rx_el_bf_time_offset_s": 0.0,
+          "element_pitch_x_m": 0.000208,
+          "element_pitch_y_m": 0.001664,
+          "ana_mux": false,
+          "num_elev_planes": 25,
+          "row_index": -1,
+          "mean_subtract_channels": false,
+          "large_fov": false,
+          "xlarge_fov": false,
+          "z_coarseness": 1.0,
+          "x_coarseness": 1.0,
+          "f_number": 2.0,
+          "y_offset": 0.0,
+          "y_tilt_angle_deg": 0.0,
+          "tx_az_half_aperture": 32,
+          "elev_switch_matrix_mode": 0,
+          "en_saturation": true,
+          "num_noise_loops": 0
+        }
+      },
+      "output_shape_frames_elev_z_x": [
+        128,
+        25,
+        32,
+        86
+      ],
+      "output_dtype": "complex64",
+      "warmup_seconds": [
+        0.7487593640107661,
+        0.508437053009402
+      ],
+      "repeat_seconds": [
+        0.22735664097126573,
+        0.22692288499092683,
+        0.2280921990168281,
+        0.22773698798846453,
+        0.22659461799776182,
+        0.22776089201215655,
+        0.22765375702874735
+      ],
+      "median_seconds": 0.22765375702874735,
+      "memory": {
+        "cupy_pool_live_peak_bytes": 744855040,
+        "cupy_pool_reserved_peak_bytes": 889099776,
+        "cupy_pool_live_after_bytes": 0,
+        "cupy_pool_reserved_after_bytes": 889099776,
+        "process_peak_rss_bytes": 3979149312
+      },
+      "status": "ok",
+      "pid": 2754942,
+      "environment": {
+        "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+        "python": "3.12.12 | packaged by conda-forge | (main, Oct 22 2025, 23:16:53) [GCC 14.3.0]",
+        "packages": {
+          "ultratrace-ulm-pipeline": "0.1.0",
+          "numpy": "2.5.0",
+          "scipy": "1.18.0",
+          "mach-beamform": "0.2.1",
+          "torch": null
+        },
+        "cupy_version": "14.2.0",
+        "cuda_runtime_version": 13020,
+        "cuda_driver_version": 13000,
+        "device": {
+          "ordinal": 0,
+          "name": "NVIDIA GB10",
+          "total_memory_bytes": 128450940928,
+          "compute_capability": [
+            12,
+            1
+          ]
+        },
+        "environment": {
+          "CUDA_VISIBLE_DEVICES": null,
+          "CUPY_GPU_MEMORY_LIMIT": null,
+          "CUPY_CACHE_DIR": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null
+        }
+      },
+      "diagnostics": {
+        "stdout": "",
+        "stderr": ""
+      },
+      "comparison": {
+        "passed": true,
+        "rtol": 2e-06,
+        "atol": 1e-06,
+        "reference_max_abs": 68.5662612915039,
+        "atol_effective": 0.0006866626129150391,
+        "max_absolute_error": 1.5325697593677708e-05,
+        "relative_l2_error": 1.1778853237551507e-07
+      }
+    },
+    {
+      "n_chunks": 4,
+      "effective_chunks": 4,
+      "fixture": {
+        "parameters": {
+          "frames": 128,
+          "angles": 9,
+          "rows": 8,
+          "cols": 32,
+          "samples": 512,
+          "elev_planes": 25,
+          "seed": 3
+        },
+        "iq_shape": [
+          128,
+          9,
+          8,
+          32,
+          512
+        ],
+        "iq_dtype": "complex64",
+        "iq_bytes": 1207959552,
+        "iq_sha256": "d05a59db9feab6bc187d15a53a8fdac87fb7f7672792a9f168ae6392ca907b0c",
+        "grid_shape_z_elev_x": [
+          32,
+          25,
+          86
+        ],
+        "config": {
+          "sampling_rate_hz": 20000000.0,
+          "tx_freq_hz": 5000000.0,
+          "speed_of_sound_m_s": 1540.0,
+          "start_depth_m": 0.005,
+          "end_depth_m": 0.01,
+          "rx_offset_s": 0.0,
+          "rx_el_bf_time_offset_s": 0.0,
+          "element_pitch_x_m": 0.000208,
+          "element_pitch_y_m": 0.001664,
+          "ana_mux": false,
+          "num_elev_planes": 25,
+          "row_index": -1,
+          "mean_subtract_channels": false,
+          "large_fov": false,
+          "xlarge_fov": false,
+          "z_coarseness": 1.0,
+          "x_coarseness": 1.0,
+          "f_number": 2.0,
+          "y_offset": 0.0,
+          "y_tilt_angle_deg": 0.0,
+          "tx_az_half_aperture": 32,
+          "elev_switch_matrix_mode": 0,
+          "en_saturation": true,
+          "num_noise_loops": 0
+        }
+      },
+      "output_shape_frames_elev_z_x": [
+        128,
+        25,
+        32,
+        86
+      ],
+      "output_dtype": "complex64",
+      "warmup_seconds": [
+        1.0384144760319032,
+        0.2382983419811353
+      ],
+      "repeat_seconds": [
+        0.5970982370199636,
+        0.23673839395632967,
+        0.40056698996340856,
+        0.23754494404420257,
+        0.3983498680172488,
+        0.23763726296601817,
+        0.23753643204690889
+      ],
+      "median_seconds": 0.23763726296601817,
+      "memory": {
+        "cupy_pool_live_peak_bytes": 374085120,
+        "cupy_pool_reserved_peak_bytes": 587109888,
+        "cupy_pool_live_after_bytes": 0,
+        "cupy_pool_reserved_after_bytes": 587109888,
+        "process_peak_rss_bytes": 3441827840
+      },
+      "status": "ok",
+      "pid": 2754974,
+      "environment": {
+        "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+        "python": "3.12.12 | packaged by conda-forge | (main, Oct 22 2025, 23:16:53) [GCC 14.3.0]",
+        "packages": {
+          "ultratrace-ulm-pipeline": "0.1.0",
+          "numpy": "2.5.0",
+          "scipy": "1.18.0",
+          "mach-beamform": "0.2.1",
+          "torch": null
+        },
+        "cupy_version": "14.2.0",
+        "cuda_runtime_version": 13020,
+        "cuda_driver_version": 13000,
+        "device": {
+          "ordinal": 0,
+          "name": "NVIDIA GB10",
+          "total_memory_bytes": 128450940928,
+          "compute_capability": [
+            12,
+            1
+          ]
+        },
+        "environment": {
+          "CUDA_VISIBLE_DEVICES": null,
+          "CUPY_GPU_MEMORY_LIMIT": null,
+          "CUPY_CACHE_DIR": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null
+        }
+      },
+      "diagnostics": {
+        "stdout": "",
+        "stderr": ""
+      },
+      "comparison": {
+        "passed": true,
+        "rtol": 2e-06,
+        "atol": 1e-06,
+        "reference_max_abs": 68.5662612915039,
+        "atol_effective": 0.0006866626129150391,
+        "max_absolute_error": 1.5325697593677708e-05,
+        "relative_l2_error": 1.1778853237551507e-07
+      }
+    },
+    {
+      "n_chunks": 8,
+      "effective_chunks": 8,
+      "fixture": {
+        "parameters": {
+          "frames": 128,
+          "angles": 9,
+          "rows": 8,
+          "cols": 32,
+          "samples": 512,
+          "elev_planes": 25,
+          "seed": 3
+        },
+        "iq_shape": [
+          128,
+          9,
+          8,
+          32,
+          512
+        ],
+        "iq_dtype": "complex64",
+        "iq_bytes": 1207959552,
+        "iq_sha256": "d05a59db9feab6bc187d15a53a8fdac87fb7f7672792a9f168ae6392ca907b0c",
+        "grid_shape_z_elev_x": [
+          32,
+          25,
+          86
+        ],
+        "config": {
+          "sampling_rate_hz": 20000000.0,
+          "tx_freq_hz": 5000000.0,
+          "speed_of_sound_m_s": 1540.0,
+          "start_depth_m": 0.005,
+          "end_depth_m": 0.01,
+          "rx_offset_s": 0.0,
+          "rx_el_bf_time_offset_s": 0.0,
+          "element_pitch_x_m": 0.000208,
+          "element_pitch_y_m": 0.001664,
+          "ana_mux": false,
+          "num_elev_planes": 25,
+          "row_index": -1,
+          "mean_subtract_channels": false,
+          "large_fov": false,
+          "xlarge_fov": false,
+          "z_coarseness": 1.0,
+          "x_coarseness": 1.0,
+          "f_number": 2.0,
+          "y_offset": 0.0,
+          "y_tilt_angle_deg": 0.0,
+          "tx_az_half_aperture": 32,
+          "elev_switch_matrix_mode": 0,
+          "en_saturation": true,
+          "num_noise_loops": 0
+        }
+      },
+      "output_shape_frames_elev_z_x": [
+        128,
+        25,
+        32,
+        86
+      ],
+      "output_dtype": "complex64",
+      "warmup_seconds": [
+        0.6146934720454738,
+        0.3070359239936806
+      ],
+      "repeat_seconds": [
+        0.5086286930018105,
+        0.4618539660004899,
+        0.5792675130069256,
+        0.4285259790485725,
+        0.5265703200129792,
+        0.507374887005426,
+        0.3714509859564714
+      ],
+      "median_seconds": 0.507374887005426,
+      "memory": {
+        "cupy_pool_live_peak_bytes": 285120000,
+        "cupy_pool_reserved_peak_bytes": 285120000,
+        "cupy_pool_live_after_bytes": 0,
+        "cupy_pool_reserved_after_bytes": 285120000,
+        "process_peak_rss_bytes": 3173539840
+      },
+      "status": "ok",
+      "pid": 2755045,
+      "environment": {
+        "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+        "python": "3.12.12 | packaged by conda-forge | (main, Oct 22 2025, 23:16:53) [GCC 14.3.0]",
+        "packages": {
+          "ultratrace-ulm-pipeline": "0.1.0",
+          "numpy": "2.5.0",
+          "scipy": "1.18.0",
+          "mach-beamform": "0.2.1",
+          "torch": null
+        },
+        "cupy_version": "14.2.0",
+        "cuda_runtime_version": 13020,
+        "cuda_driver_version": 13000,
+        "device": {
+          "ordinal": 0,
+          "name": "NVIDIA GB10",
+          "total_memory_bytes": 128450940928,
+          "compute_capability": [
+            12,
+            1
+          ]
+        },
+        "environment": {
+          "CUDA_VISIBLE_DEVICES": null,
+          "CUPY_GPU_MEMORY_LIMIT": null,
+          "CUPY_CACHE_DIR": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null
+        }
+      },
+      "diagnostics": {
+        "stdout": "",
+        "stderr": ""
+      },
+      "comparison": {
+        "passed": true,
+        "rtol": 2e-06,
+        "atol": 1e-06,
+        "reference_max_abs": 68.5662612915039,
+        "atol_effective": 0.0006866626129150391,
+        "max_absolute_error": 1.5325697593677708e-05,
+        "relative_l2_error": 1.1778853237551507e-07
+      }
+    },
+    {
+      "n_chunks": 16,
+      "effective_chunks": 16,
+      "fixture": {
+        "parameters": {
+          "frames": 128,
+          "angles": 9,
+          "rows": 8,
+          "cols": 32,
+          "samples": 512,
+          "elev_planes": 25,
+          "seed": 3
+        },
+        "iq_shape": [
+          128,
+          9,
+          8,
+          32,
+          512
+        ],
+        "iq_dtype": "complex64",
+        "iq_bytes": 1207959552,
+        "iq_sha256": "d05a59db9feab6bc187d15a53a8fdac87fb7f7672792a9f168ae6392ca907b0c",
+        "grid_shape_z_elev_x": [
+          32,
+          25,
+          86
+        ],
+        "config": {
+          "sampling_rate_hz": 20000000.0,
+          "tx_freq_hz": 5000000.0,
+          "speed_of_sound_m_s": 1540.0,
+          "start_depth_m": 0.005,
+          "end_depth_m": 0.01,
+          "rx_offset_s": 0.0,
+          "rx_el_bf_time_offset_s": 0.0,
+          "element_pitch_x_m": 0.000208,
+          "element_pitch_y_m": 0.001664,
+          "ana_mux": false,
+          "num_elev_planes": 25,
+          "row_index": -1,
+          "mean_subtract_channels": false,
+          "large_fov": false,
+          "xlarge_fov": false,
+          "z_coarseness": 1.0,
+          "x_coarseness": 1.0,
+          "f_number": 2.0,
+          "y_offset": 0.0,
+          "y_tilt_angle_deg": 0.0,
+          "tx_az_half_aperture": 32,
+          "elev_switch_matrix_mode": 0,
+          "en_saturation": true,
+          "num_noise_loops": 0
+        }
+      },
+      "output_shape_frames_elev_z_x": [
+        128,
+        25,
+        32,
+        86
+      ],
+      "output_dtype": "complex64",
+      "warmup_seconds": [
+        1.1033670749748126,
+        0.9089942610007711
+      ],
+      "repeat_seconds": [
+        0.9131565290153958,
+        0.8644131559995003,
+        0.8699796309811063,
+        0.8888127820100635,
+        0.8676823499845341,
+        0.8890259499894455,
+        0.9251295359572396
+      ],
+      "median_seconds": 0.8888127820100635,
+      "memory": {
+        "cupy_pool_live_peak_bytes": 285120000,
+        "cupy_pool_reserved_peak_bytes": 285120000,
+        "cupy_pool_live_after_bytes": 0,
+        "cupy_pool_reserved_after_bytes": 285120000,
+        "process_peak_rss_bytes": 3039555584
+      },
+      "status": "ok",
+      "pid": 2755117,
+      "environment": {
+        "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+        "python": "3.12.12 | packaged by conda-forge | (main, Oct 22 2025, 23:16:53) [GCC 14.3.0]",
+        "packages": {
+          "ultratrace-ulm-pipeline": "0.1.0",
+          "numpy": "2.5.0",
+          "scipy": "1.18.0",
+          "mach-beamform": "0.2.1",
+          "torch": null
+        },
+        "cupy_version": "14.2.0",
+        "cuda_runtime_version": 13020,
+        "cuda_driver_version": 13000,
+        "device": {
+          "ordinal": 0,
+          "name": "NVIDIA GB10",
+          "total_memory_bytes": 128450940928,
+          "compute_capability": [
+            12,
+            1
+          ]
+        },
+        "environment": {
+          "CUDA_VISIBLE_DEVICES": null,
+          "CUPY_GPU_MEMORY_LIMIT": null,
+          "CUPY_CACHE_DIR": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null
+        }
+      },
+      "diagnostics": {
+        "stdout": "",
+        "stderr": ""
+      },
+      "comparison": {
+        "passed": true,
+        "rtol": 2e-06,
+        "atol": 1e-06,
+        "reference_max_abs": 68.5662612915039,
+        "atol_effective": 0.0006866626129150391,
+        "max_absolute_error": 1.5325697593677708e-05,
+        "relative_l2_error": 1.1778853237551507e-07
+      }
+    }
+  ],
+  "measurement_scope": {
+    "timing": "synchronized wall time of beamform_iq; warm-up separate; memory instrumentation excluded",
+    "device_memory": "CuPy pool only; extra warmed-kernel pass after freeing idle pool blocks; excludes other allocators and CUDA context",
+    "host_memory": "worker process peak RSS through measurement, including imports, fixture and warm-up; before output serialization",
+    "validation": "memory-pass output versus single-frame MACH batches with angles summed on host; synthetic IQ; no physical or downstream validation"
+  },
+  "reference": {
+    "method": "single-frame MACH batches with angles summed on host",
+    "status": "ok",
+    "pid": 2754758,
+    "environment": {
+      "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+      "python": "3.12.12 | packaged by conda-forge | (main, Oct 22 2025, 23:16:53) [GCC 14.3.0]",
+      "packages": {
+        "ultratrace-ulm-pipeline": "0.1.0",
+        "numpy": "2.5.0",
+        "scipy": "1.18.0",
+        "mach-beamform": "0.2.1",
+        "torch": null
+      },
+      "cupy_version": "14.2.0",
+      "cuda_runtime_version": 13020,
+      "cuda_driver_version": 13000,
+      "device": {
+        "ordinal": 0,
+        "name": "NVIDIA GB10",
+        "total_memory_bytes": 128450940928,
+        "compute_capability": [
+          12,
+          1
+        ]
+      },
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": null,
+        "CUPY_GPU_MEMORY_LIMIT": null,
+        "CUPY_CACHE_DIR": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      }
+    },
+    "diagnostics": {
+      "stdout": "",
+      "stderr": ""
+    }
+  }
+}

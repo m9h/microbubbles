@@ -25,7 +25,7 @@ reports eight CUDA tests passing on a DGX Spark/GB10 with CuPy 14.2.0 and a
 locally built MACH 0.2.1. This validates that reported environment, not every
 supported device or the exact locked dependencies. PR #2 merged on October 27.
 
-## 2. Reproducible CUDA performance measurements — GB10 memory results reported; timing validation pending
+## 2. Reproducible CUDA performance measurements — GB10 rerun archived; second host pending
 
 The [benchmark command and protocol](BENCHMARKS.md) now provide a deterministic
 synthetic fixture, separate worker processes for each setting, synchronized
@@ -42,12 +42,16 @@ fixture. See [BENCHMARKS.md](BENCHMARKS.md#reported-gb10-results) for the report
 table and limits. The development Mac has not independently rerun CUDA tests.
 Timings vary substantially; these results do not establish a speedup.
 
+The [2026-11-04 GB10 rerun](BENCHMARKS.md#gb10-rerun-2026-11-04-archived)
+archives raw JSON with full provenance in `benchmarks/gb10-20261104/`. Three
+idle-machine runs of each fixture reproduce PR #4's memory results exactly.
+Timings are stable, at 0.23 s unchunked for the larger fixture. They do not
+reproduce PR #4's 8.6 s median: that measurement was most likely contended.
+More than two chunks costs time (2–4× at eight to sixteen).
+
 Remaining acceptance work:
 
-- Archive the original GB10 JSON reports with exact hardware/software provenance;
-  only the PR's summary table is currently available in the repository.
-- Collect stable small/larger-fixture timings across frame/chunk counts under
-  controlled conditions or on another CUDA host, and run the CUDA checks there.
+- Run the CUDA checks and the same fixtures on a second CUDA host.
 - Review numerical errors, synchronized timings, host RSS, and CuPy allocation
   peaks; profile allocations outside CuPy separately before claiming total
   device-memory savings.

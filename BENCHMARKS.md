@@ -143,5 +143,56 @@ samples ranged from 2.2 to 33.6 seconds for one setting, so these medians do not
 establish a speedup or justify changing the default chunk count. Unified-memory
 migration or clock behavior were suggested explanations, not established causes.
 
-Next: archive the original JSON with exact software/hardware provenance, then
-collect repeatable timings under controlled conditions or on another CUDA host.
+The original JSON reports were not kept; the rerun below replaces them.
+
+## GB10 rerun, 2026-11-04 (archived)
+
+Raw reports: [`benchmarks/gb10-20261104/`](benchmarks/gb10-20261104/). Commit
+`70da1bc` (clean tree), DGX Spark GB10, driver 580.178.04 / CUDA 13.0, Python
+3.12.12, CuPy 14.2.0, locally built MACH 0.2.1, NumPy 2.5.0. Both documented
+fixtures were run three times each, back to back, on an otherwise idle machine:
+no other GPU process, no Slurm job, load average below 2. `gpu-samples.csv`
+samples SM clock, temperature, power and clock-event reasons once a second for
+the whole session. No throttle reason was active in any sample, and the GPU
+stayed at 39–49 °C. `nvidia-smi-q.txt` is the full device query with the GPU
+UUID redacted.
+
+Median of each run (seconds), with the range over all 15 (small) or 21 (larger)
+repetitions of a setting:
+
+| Fixture | Chunks | Comparison | Relative L2 error | CuPy live peak | Process RSS | Run medians | All repetitions |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| small | 1 | Passed | 0 | 2.8 MiB | 0.42 GB | 0.0008 / 0.0009 / 0.0008 | 0.0008–0.0013 |
+| small | 2 | Passed | 0 | 1.4 MiB | 0.42 GB | 0.0013 / 0.0013 / 0.0013 | 0.0012–0.0051 |
+| small | 4 | Passed | 0 | 0.7 MiB | 0.42 GB | 0.0022 / 0.0022 / 0.0021 | 0.0019–0.0038 |
+| small | 8 | Passed | 0 | 0.4 MiB | 0.42 GB | 0.0038 / 0.0036 / 0.0036 | 0.0034–0.0064 |
+| larger | 1 | Passed | 1.2e-7 | 1417.5 MiB | 5.05 GB | 0.228 / 0.238 / 0.226 | 0.225–0.239 |
+| larger | 2 | Passed | 1.2e-7 | 710.3 MiB | 3.98 GB | 0.230 / 0.228 / 0.231 | 0.227–0.530 |
+| larger | 4 | Passed | 1.2e-7 | 356.8 MiB | 3.44 GB | 0.394 / 0.238 / 0.236 | 0.235–0.597 |
+| larger | 8 | Passed | 1.2e-7 | 271.9 MiB | 3.17 GB | 0.724 / 0.507 / 0.511 | 0.372–0.745 |
+| larger | 16 | Passed | 1.2e-7 | 271.9 MiB | 3.04 GB | 0.795 / 0.889 / 0.674 | 0.619–0.925 |
+
+What this establishes, for this fixture on this host:
+
+- **Memory reproduces PR #4 exactly.** Numerical error, CuPy live peaks and RSS
+  match the table above to the reported precision. The frame-dependent pool
+  allocation halves with each doubling of chunks until the 272 MiB workspace
+  floor at eight chunks.
+- **The PR #4 timings do not reproduce.** Unchunked beamforming of the larger
+  fixture takes 0.23 s, with a spread under 6 % across three independent runs.
+  That is about 35× faster than the reported 8.6 s median, and no repetition
+  came near the reported 2.2–33.6 s range. The likeliest explanation is
+  contention on the shared machine when PR #4 was measured, but this rerun
+  cannot prove that.
+- **Chunking trades time for memory.** Each extra batch adds fixed per-batch
+  cost. Two chunks are free; four are free in two of three runs; eight and
+  sixteen cost 2–4× the unchunked time for a 1.1 GiB live-peak reduction.
+  The batch defaults stay as they are.
+- Chunked settings vary more from repetition to repetition than unchunked ones
+  (up to 2.6× at four chunks). Clocks were unthrottled throughout, and the SM
+  clock was sampled only once a second, so this rerun cannot attribute the
+  spread.
+
+Still open: CUDA allocations outside the CuPy pool were not profiled, so these
+numbers still say nothing about total device-memory savings. No second CUDA
+host has been measured.
