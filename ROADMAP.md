@@ -44,9 +44,9 @@ Timings vary substantially; these results do not establish a speedup.
 
 The [2026-11-04 GB10 rerun](BENCHMARKS.md#gb10-rerun-2026-11-04-archived)
 archives raw JSON with full provenance in `benchmarks/gb10-20261104/`. Three
-idle-machine runs of each fixture reproduce PR #4's memory results exactly.
+idle-machine runs of each fixture reproduce PR #4's CuPy live peaks.
 Timings are stable, at 0.23 s unchunked for the larger fixture. They do not
-reproduce PR #4's 8.6 s median: that measurement was most likely contended.
+reproduce PR #4's 8.6 s median; the cause of that difference remains unproven.
 More than two chunks costs time (2–4× at eight to sixteen).
 
 Remaining acceptance work:

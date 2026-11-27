@@ -174,18 +174,17 @@ repetitions of a setting:
 
 What this establishes, for this fixture on this host:
 
-- **Memory reproduces PR #4 exactly.** Numerical error, CuPy live peaks and RSS
-  match the table above to the reported precision. The frame-dependent pool
+- **CuPy memory results reproduce PR #4.** Numerical error and CuPy live peaks
+  match the earlier report to its precision; process RSS differs slightly. The frame-dependent pool
   allocation halves with each doubling of chunks until the 272 MiB workspace
   floor at eight chunks.
 - **The PR #4 timings do not reproduce.** Unchunked beamforming of the larger
   fixture takes 0.23 s, with a spread under 6 % across three independent runs.
   That is about 35× faster than the reported 8.6 s median, and no repetition
-  came near the reported 2.2–33.6 s range. The likeliest explanation is
-  contention on the shared machine when PR #4 was measured, but this rerun
-  cannot prove that.
+  came near the reported 2.2–33.6 s range. Contention on the shared machine
+  is one possible explanation; this rerun does not establish the cause.
 - **Chunking trades time for memory.** Each extra batch adds fixed per-batch
-  cost. Two chunks are free; four are free in two of three runs; eight and
+  cost. Two chunks have similar medians; four do in two of three runs; eight and
   sixteen cost 2–4× the unchunked time for a 1.1 GiB live-peak reduction.
   The batch defaults stay as they are.
 - Chunked settings vary more from repetition to repetition than unchunked ones
