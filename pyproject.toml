@@ -15,6 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+point-cloud = ["openpyxl>=3.1,<4"]
 # GPU-only MACH beamforming. Requires a CUDA host. Pick the extra matching your
 # CUDA toolkit -- these pull a prebuilt cupy wheel (no source build):
 #   uv sync --extra mach-cuda12   # CUDA 12.x hosts
@@ -31,4 +32,4 @@ ultratrace-ulm = "ultratrace_ulm.cli:main"
 include = ["ultratrace_ulm*"]
 
 [tool.setuptools.package-data]
-ultratrace_ulm = ["web/track_viewer/*", "web/volume_viewer/*", "web/launcher/*"]
+ultratrace_ulm = ["web/track_viewer/*", "web/volume_viewer/*", "web/launcher/*", "web/point_cloud_viewer/*"]
