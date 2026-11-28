@@ -1,0 +1,18 @@
+test_angle_sum_layout_dtype_and_single_host_transfer (tests.test_beamform_compound.CompoundTests.test_angle_sum_layout_dtype_and_single_host_transfer) ... ok
+test_real_cuda_matches_host_compounding (tests.test_beamform_compound.CompoundTests.test_real_cuda_matches_host_compounding) ... ok
+test_cli_writes_failure_report_and_returns_nonzero (tests.test_benchmark.BenchmarkTests.test_cli_writes_failure_report_and_returns_nonzero) ... ok
+test_comparison_rejects_invalid_or_degenerate_outputs (tests.test_benchmark.BenchmarkTests.test_comparison_rejects_invalid_or_degenerate_outputs) ... ok
+test_each_setting_uses_a_fresh_worker_and_same_reference (tests.test_benchmark.BenchmarkTests.test_each_setting_uses_a_fresh_worker_and_same_reference) ... ok
+test_failed_case_is_recorded_and_later_cases_still_run (tests.test_benchmark.BenchmarkTests.test_failed_case_is_recorded_and_later_cases_still_run) ... ok
+test_fixture_is_repeatable_and_records_full_shape (tests.test_benchmark.BenchmarkTests.test_fixture_is_repeatable_and_records_full_shape) ... ok
+test_invalid_options_fail_before_workers_or_output (tests.test_benchmark.BenchmarkTests.test_invalid_options_fail_before_workers_or_output) ... ok
+test_pool_meter_counts_live_and_reserved_separately (tests.test_benchmark.BenchmarkTests.test_pool_meter_counts_live_and_reserved_separately) ... ok
+test_real_cuda_benchmark_smoke (tests.test_benchmark.BenchmarkTests.test_real_cuda_benchmark_smoke) ... ok
+test_reference_sums_host_angles_with_one_frame_on_device (tests.test_benchmark.BenchmarkTests.test_reference_sums_host_angles_with_one_frame_on_device) ... ok
+test_timing_synchronizes_and_excludes_instrumented_memory_pass (tests.test_benchmark.BenchmarkTests.test_timing_synchronizes_and_excludes_instrumented_memory_pass) ... ok
+test_worker_actually_launches_another_interpreter (tests.test_benchmark.BenchmarkTests.test_worker_actually_launches_another_interpreter) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 10.894s
+
+OK

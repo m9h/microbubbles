@@ -195,3 +195,12 @@ What this establishes, for this fixture on this host:
 Still open: CUDA allocations outside the CuPy pool were not profiled, so these
 numbers still say nothing about total device-memory savings. No second CUDA
 host has been measured.
+
+## Modal L4 baseline, 2026-11-28
+
+[Archived reports](benchmarks/modal-l4-20261128/) cover the same fixture settings on
+commit b566cd1. All 13 tests and all nine benchmark cases passed. For 1/2/4/8/16
+chunks the larger fixture took 0.889/0.840/0.754/0.806/0.964 s (medians).
+Process peak RSS fell from 5.89 to 3.88 GB versus 5.05 to 3.04 GB on GB10
+(run 1). CuPy live peaks matched across hosts. The small IQ hashes match;
+the larger hashes differ. L4 used locked MACH 0.1.3 and CuPy 14.1.1.

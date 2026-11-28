@@ -25,7 +25,7 @@ reports eight CUDA tests passing on a DGX Spark/GB10 with CuPy 14.2.0 and a
 locally built MACH 0.2.1. This validates that reported environment, not every
 supported device or the exact locked dependencies. PR #2 merged on October 27.
 
-## 2. Reproducible CUDA performance measurements — GB10 rerun archived; second host pending
+## 2. Reproducible CUDA performance measurements — GB10 and Modal L4 measured
 
 The [benchmark command and protocol](BENCHMARKS.md) now provide a deterministic
 synthetic fixture, separate worker processes for each setting, synchronized
@@ -51,7 +51,7 @@ More than two chunks costs time (2–4× at eight to sixteen).
 
 Remaining acceptance work:
 
-- Run the CUDA checks and the same fixtures on a second CUDA host.
+- Completed the second-host checks on Modal L4. See [raw reports](benchmarks/modal-l4-20261128/).
 - Review numerical errors, synchronized timings, host RSS, and CuPy allocation
   peaks; profile allocations outside CuPy separately before claiming total
   device-memory savings.
