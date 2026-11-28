@@ -1,0 +1,74 @@
+test_angle_sum_layout_dtype_and_single_host_transfer (test_beamform_compound.CompoundTests.test_angle_sum_layout_dtype_and_single_host_transfer) ... ok
+test_real_cuda_matches_host_compounding (test_beamform_compound.CompoundTests.test_real_cuda_matches_host_compounding) ... ok
+test_cli_writes_failure_report_and_returns_nonzero (test_benchmark.BenchmarkTests.test_cli_writes_failure_report_and_returns_nonzero) ... ok
+test_comparison_rejects_invalid_or_degenerate_outputs (test_benchmark.BenchmarkTests.test_comparison_rejects_invalid_or_degenerate_outputs) ... ok
+test_each_setting_uses_a_fresh_worker_and_same_reference (test_benchmark.BenchmarkTests.test_each_setting_uses_a_fresh_worker_and_same_reference) ... ok
+test_failed_case_is_recorded_and_later_cases_still_run (test_benchmark.BenchmarkTests.test_failed_case_is_recorded_and_later_cases_still_run) ... ok
+test_fixture_is_repeatable_and_records_full_shape (test_benchmark.BenchmarkTests.test_fixture_is_repeatable_and_records_full_shape) ... ok
+test_invalid_options_fail_before_workers_or_output (test_benchmark.BenchmarkTests.test_invalid_options_fail_before_workers_or_output) ... ok
+test_pool_meter_counts_live_and_reserved_separately (test_benchmark.BenchmarkTests.test_pool_meter_counts_live_and_reserved_separately) ... ok
+test_real_cuda_benchmark_smoke (test_benchmark.BenchmarkTests.test_real_cuda_benchmark_smoke) ... ok
+test_reference_sums_host_angles_with_one_frame_on_device (test_benchmark.BenchmarkTests.test_reference_sums_host_angles_with_one_frame_on_device) ... ok
+test_timing_synchronizes_and_excludes_instrumented_memory_pass (test_benchmark.BenchmarkTests.test_timing_synchronizes_and_excludes_instrumented_memory_pass) ... ok
+test_worker_actually_launches_another_interpreter (test_benchmark.BenchmarkTests.test_worker_actually_launches_another_interpreter) ... ok
+test_float32_roundoff_level_difference_passes (test_benchmark_tolerance.ToleranceTests.test_float32_roundoff_level_difference_passes) ... ok
+test_real_numerical_error_still_fails (test_benchmark_tolerance.ToleranceTests.test_real_numerical_error_still_fails) ... ok
+test_report_records_the_magnitude_the_tolerance_was_scaled_by (test_benchmark_tolerance.ToleranceTests.test_report_records_the_magnitude_the_tolerance_was_scaled_by) ... ok
+test_tiny_outputs_keep_the_absolute_floor (test_benchmark_tolerance.ToleranceTests.test_tiny_outputs_keep_the_absolute_floor) ... ok
+test_measure_worker_touches_the_device_before_building_the_fixture (test_benchmark_worker_init.WorkerInitTests.test_measure_worker_touches_the_device_before_building_the_fixture) ... ok
+test_reference_worker_touches_the_device_before_building_the_fixture (test_benchmark_worker_init.WorkerInitTests.test_reference_worker_touches_the_device_before_building_the_fixture) ... ok
+test_export_accepts_smoothing_options (test_cli.CliTests.test_export_accepts_smoothing_options) ... ok
+test_export_default_cli_writes_smoothed_pickle_and_binary (test_cli.CliTests.test_export_default_cli_writes_smoothed_pickle_and_binary) ... ok
+test_run_applies_raw_selection_once (test_cli.CliTests.test_run_applies_raw_selection_once) ... ok
+test_run_calls_resumable_downloader_for_partial_input (test_cli.CliTests.test_run_calls_resumable_downloader_for_partial_input) ... ok
+test_run_preserves_selection_for_explicit_beamformed_input (test_cli.CliTests.test_run_preserves_selection_for_explicit_beamformed_input) ... ok
+test_run_resumes_existing_beamformed_stage (test_cli.CliTests.test_run_resumes_existing_beamformed_stage) ... ok
+test_kernel_receives_c_contiguous_channel_data_for_every_angle_and_batch (test_compound_contiguous.ContiguousChannelDataTests.test_kernel_receives_c_contiguous_channel_data_for_every_angle_and_batch) ... ok
+test_chunk_count_reaches_both_tgc_and_output_beamforming (test_frame_chunking.FrameChunkIntegrationTests.test_chunk_count_reaches_both_tgc_and_output_beamforming) ... ok
+test_invalid_chunk_count_cannot_truncate_output (test_frame_chunking.FrameChunkIntegrationTests.test_invalid_chunk_count_cannot_truncate_output) ... ok
+test_invalid_run_chunk_count_fails_before_any_stage (test_frame_chunking.FrameChunkIntegrationTests.test_invalid_run_chunk_count_fails_before_any_stage) ... usage: ultratrace-ulm run [-h] [--input INPUT | --beamformed BEAMFORMED]
+                          [--url URL] [--work-dir WORK_DIR]
+                          [--frame-rate FRAME_RATE]
+                          [--svd-method {fast,full,adaptive,none}]
+                          [--spatial-tgc] [--n-chunks N_CHUNKS]
+                          [--min-length MIN_LENGTH]
+                          [--export-min-lengths EXPORT_MIN_LENGTHS [EXPORT_MIN_LENGTHS ...]]
+                          [--acq-start ACQ_START] [--num-acqs NUM_ACQS]
+                          [--acq-step ACQ_STEP] [--all-acqs] [--force]
+                          [--downloader {auto,aria2,urllib}]
+ultratrace-ulm run: error: argument --n-chunks: must be a positive integer
+ok
+test_run_exposes_chunk_control (test_frame_chunking.FrameChunkIntegrationTests.test_run_exposes_chunk_control) ... ok
+test_batches_preserve_frames_after_noise_removal_and_bound_device_buffers (test_frame_chunking.FrameChunkTests.test_batches_preserve_frames_after_noise_removal_and_bound_device_buffers) ... ok
+test_invalid_chunk_counts_fail_before_gpu_import (test_frame_chunking.FrameChunkTests.test_invalid_chunk_counts_fail_before_gpu_import) ... ok
+test_cpu_track_export_and_both_viewer_bundles (test_pipeline.PipelineTests.test_cpu_track_export_and_both_viewer_bundles) ... ok
+test_bad_rows_are_rejected_instead_of_dropped (test_point_cloud.PointCloudTests.test_bad_rows_are_rejected_instead_of_dropped) ... ok
+test_cli_export_binary_contract_and_provenance (test_point_cloud.PointCloudTests.test_cli_export_binary_contract_and_provenance) ... ok
+test_csv_header_or_headerless_preserves_supplied_magnitude (test_point_cloud.PointCloudTests.test_csv_header_or_headerless_preserves_supplied_magnitude) ... ok
+test_formula_rejected_even_with_cached_numeric_value (test_point_cloud.PointCloudTests.test_formula_rejected_even_with_cached_numeric_value) ... skipped 'Install the point-cloud extra for XLSX tests'
+test_invalid_coordinate_settings_and_float32_overflow (test_point_cloud.PointCloudTests.test_invalid_coordinate_settings_and_float32_overflow) ... ok
+test_invalid_input_does_not_create_or_overwrite_bundle (test_point_cloud.PointCloudTests.test_invalid_input_does_not_create_or_overwrite_bundle) ... ok
+test_missing_unit_or_axis_choice_fails_before_writing (test_point_cloud.PointCloudTests.test_missing_unit_or_axis_choice_fails_before_writing) ... ok
+test_sparse_grid_handles_distant_points_without_dense_allocation (test_point_cloud.PointCloudTests.test_sparse_grid_handles_distant_points_without_dense_allocation) ... ok
+test_sparse_voxels_conserve_counts_and_keep_speed_separate_from_vector_mean (test_point_cloud.PointCloudTests.test_sparse_voxels_conserve_counts_and_keep_speed_separate_from_vector_mean) ... ok
+test_units_permutation_and_reflection_apply_to_vectors_together (test_point_cloud.PointCloudTests.test_units_permutation_and_reflection_apply_to_vectors_together) ... ok
+test_unknown_units_are_not_scaled (test_point_cloud.PointCloudTests.test_unknown_units_are_not_scaled) ... ok
+test_xlsx_numeric_shared_strings_and_incorrect_dimensions (test_point_cloud.PointCloudTests.test_xlsx_numeric_shared_strings_and_incorrect_dimensions) ... skipped 'Install the point-cloud extra for XLSX tests'
+test_xlsx_requires_selection_when_multiple_sheets (test_point_cloud.PointCloudTests.test_xlsx_requires_selection_when_multiple_sheets) ... skipped 'Install the point-cloud extra for XLSX tests'
+test_resume_keeps_finished_acquisitions_and_rewrites_partial_one (test_recovery.RecoveryTests.test_resume_keeps_finished_acquisitions_and_rewrites_partial_one) ... ok
+test_resume_of_complete_output_does_not_rebeamform (test_recovery.RecoveryTests.test_resume_of_complete_output_does_not_rebeamform) ... ok
+test_resume_rejects_changed_configuration_without_writing (test_recovery.RecoveryTests.test_resume_rejects_changed_configuration_without_writing) ... ok
+test_resume_rejects_different_source_and_selection (test_recovery.RecoveryTests.test_resume_rejects_different_source_and_selection) ... ok
+test_resume_rejects_legacy_output_without_writing (test_recovery.RecoveryTests.test_resume_rejects_legacy_output_without_writing) ... ok
+test_resume_reuses_the_original_tgc_profile (test_recovery.RecoveryTests.test_resume_reuses_the_original_tgc_profile) ... ok
+test_sparse_source_ids_are_preserved (test_recovery.RecoveryTests.test_sparse_source_ids_are_preserved) ... ok
+test_acquisition_tracks_keep_global_frames_and_source_identity (test_tracking_boundaries.BoundaryTests.test_acquisition_tracks_keep_global_frames_and_source_identity) ... ok
+test_per_acq_outputs_keep_cumulative_frames_and_selected_ids (test_tracking_boundaries.BoundaryTests.test_per_acq_outputs_keep_cumulative_frames_and_selected_ids) ... ok
+test_skipped_acquisitions_cannot_form_one_long_track (test_tracking_boundaries.BoundaryTests.test_skipped_acquisitions_cannot_form_one_long_track) ... ok
+test_budget_tiles_scan_points_and_preserves_every_arrival (test_tx_workspace.TxWorkspaceTests.test_budget_tiles_scan_points_and_preserves_every_arrival) ... ok
+test_subset_intensities_follow_saved_acquisition_ids (test_viewer_mapping.ViewerMappingTests.test_subset_intensities_follow_saved_acquisition_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 10.510s
+
+OK (skipped=3)

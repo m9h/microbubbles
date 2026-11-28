@@ -58,9 +58,9 @@ Remaining acceptance work:
 - Use reproducible measurements to choose batch defaults and assess the next
   optimizations; keep the existing defaults until then.
 
-## 3. Bound remaining workspaces and host memory — planned
+## 3. Bound remaining workspaces and host memory — transmit scratch measured on L4
 
-- Make transmit-distance workspace sizing configurable or memory-budgeted;
+- Completed the 32 MiB transmit-distance scratch budget (see BENCHMARKS.md);
   frame batching does not shrink this allocation.
 - Read neutral IQ in frame slices and stream output slices into H5, keeping
   acquisition completion markers and resume compatibility correct.

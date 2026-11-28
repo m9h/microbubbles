@@ -204,3 +204,28 @@ chunks the larger fixture took 0.889/0.840/0.754/0.806/0.964 s (medians).
 Process peak RSS fell from 5.89 to 3.88 GB versus 5.05 to 3.04 GB on GB10
 (run 1). CuPy live peaks matched across hosts. The small IQ hashes match;
 the larger hashes differ. L4 used locked MACH 0.1.3 and CuPy 14.1.1.
+
+## Transmit-distance budget on Modal L4
+
+[Raw reports and profiles](benchmarks/modal-l4-tx-budget/) compare baseline
+`b566cd1` with `9de2059` using the locked CUDA 12 extra. The new 32 MiB
+budget applies to estimated distance scratch array payloads. The full arrival
+table and frame-dependent buffers have separate lifetimes and sizes.
+
+| Larger fixture chunks | Baseline live MiB | Budgeted live MiB | Baseline median s | Budgeted median s |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 1417.5 | 1417.5 | 0.889 | 0.751 |
+| 2 | 710.3 | 710.3 | 0.840 | 0.800 |
+| 4 | 356.8 | 356.8 | 0.754 | 0.897 |
+| 8 | 271.9 | 180.0 | 0.806 | 0.861 |
+| 16 | 271.9 | 91.6 | 0.964 | 0.936 |
+
+All nine cases passed the reference comparison. The table uses separate L4
+benchmark runs. A further paired eight-chunk profile ran both revisions in
+fresh workers on the same L4, baseline first, with two warmups and seven timed
+calls each. The full complex64 output SHA-256 matched. Median times were
+0.740 and 0.874 s. Process peak RSS was 4.08 and 4.01 GB. Device-wide used
+memory sampled by nvidia-smi at 100 ms intervals started at 3 MiB and reached
+471 and 387 MiB respectively. These samples include the CUDA context and
+cached allocations, can miss short peaks, and do not attribute individual
+allocations. One paired run does not establish a general throughput change.
