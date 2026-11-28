@@ -30,6 +30,7 @@ This project uses [uv](https://docs.astral.sh/uv/). From the repo root:
 uv sync                 # core: download + tracking + viewers (creates .venv)
 uv sync --extra mach-cuda12   # + GPU MACH beamforming, CUDA 12.x host
 uv sync --extra mach-cuda13   # + GPU MACH beamforming, CUDA 13.x host
+uv sync --extra point-cloud   # + XLSX point-cloud input (CSV needs only core)
 ```
 
 `uv sync` installs the exact, locked versions (`uv.lock`). Run any command with
@@ -46,7 +47,7 @@ track viewer:
 
 ```bash
 uv run ultratrace-ulm run --spatial-tgc --frame-rate 222
-cd outputs/viewer && python3 -m http.server 8080   # open http://localhost:8080
+uv run --frozen python -m http.server 8080 --bind 127.0.0.1 --directory outputs/viewer   # open http://localhost:8080
 ```
 
 Already have a beamformed file? Skip download and beamforming:
@@ -73,6 +74,7 @@ Run `ultratrace-ulm <command> --help` for the complete flag list of any command.
 | `export` | Smooth and export `.bin` files from an existing track pickle. |
 | `track-viewer` | Build the animated 3D track-flow viewer bundle. |
 | `volume` | Build the rotatable 3D SVD volume viewer bundle. |
+| `point-cloud` | Import CSV/XLSX positions and velocities into a static density/speed/direction viewer. |
 | `launcher` | Write a landing page linking several viewer bundles. |
 | `doctor` | Check that the standalone runtime imports cleanly. |
 
@@ -147,14 +149,16 @@ the `(frames, elev, z, x)` complex64 output format and frame order. Increasing
 the chunk count can increase kernel/transfer overhead; it does not reduce the
 shared transmit-distance workspace or the full host input/output allocations.
 GB10 CuPy allocation results are now reported in [BENCHMARKS.md](BENCHMARKS.md#reported-gb10-results).
-Total device-memory measurements and stable timing comparisons remain outstanding.
+The [archived GB10 rerun](BENCHMARKS.md#gb10-rerun-2026-11-04-archived) reproduces
+the CuPy live peaks and revises the larger unchunked timing to about 0.23 s.
+Total device-memory measurements and a second CUDA host remain outstanding.
 
 A reproducible [CUDA benchmark harness](BENCHMARKS.md) compares chunk settings
 in isolated processes and records synchronized timings, CuPy allocation peaks,
 host RSS, numerical differences and hardware/software provenance as JSON:
 
 ```bash
-.venv/bin/python -m ultratrace_ulm.benchmark \
+uv run --frozen --extra mach-cuda12 python -m ultratrace_ulm.benchmark \
   --output outputs/cuda-benchmark.json --chunks 1 2 4 8
 ```
 
@@ -233,7 +237,7 @@ ultratrace-ulm track-viewer \
   --tracks outputs/tracks_smoothed.pkl \
   --output-dir outputs/viewer \
   --min-length 35 --beamformed beamformed.h5
-cd outputs/viewer && python3 -m http.server 8080
+uv run --frozen python -m http.server 8080 --bind 127.0.0.1 --directory outputs/viewer
 ```
 
 `--beamformed` is optional and only used to sample per-point B-mode intensity.
@@ -249,8 +253,81 @@ ultratrace-ulm volume \
   --beamformed beamformed.h5 \
   --tracks outputs/tracks_smoothed.pkl \
   --output-dir outputs/volume
-cd outputs/volume && python3 -m http.server 8080
+uv run --frozen python -m http.server 8080 --bind 127.0.0.1 --directory outputs/volume
 ```
+
+### point-cloud
+
+Import independent position/velocity samples without raw IQ, beamforming, or
+CUDA. Input columns must be `X,Y,Z,Vmag,Vx,Vy,Vz`, in that order. CSV and XLSX
+accept either an exact header (case-insensitive) or no header. XLSX uses the
+optional `point-cloud` extra; use `--sheet NAME` if there is more than one sheet.
+Invalid/partial rows, nonfinite values, negative speeds, and spreadsheet formulas
+are rejected with a row number. Entirely blank rows are ignored.
+
+```bash
+uv sync --frozen --extra point-cloud
+uv run --frozen --extra point-cloud ultratrace-ulm point-cloud \
+  --input samples.xlsx --output-dir outputs/points \
+  --position-unit mm --velocity-unit mm/s --axes x y z --voxel-size 0.15
+uv run --frozen --extra point-cloud python -m http.server 8080 --bind 127.0.0.1 --directory outputs/points
+```
+
+Choose units from verified source documentation. Position units `m`, `cm`, `mm`,
+`um` convert to mm; corresponding velocity units convert to mm/s. Both flags
+are required and accept `unknown`, which preserves values and labels the display
+as **source units**. `--axes z x y` maps output XYZ from source ZXY;
+`--signs -1 1 1` reflects the first output axis. Both operations also transform
+the velocity vectors. No anatomical orientation is inferred. `--unit-note`
+records the evidence or assumptions behind the mapping.
+
+The viewer offers sample density (occupied voxel centers), supplied speed, and
+signed velocity direction (original sample positions). `Vmag` is preserved
+independently of `Vx,Vy,Vz`; it is never replaced by their norm. Voxel density
+counts **samples**, not distinct bubbles or volumetric blood flow. Voxels also
+store the arithmetic mean of supplied speed and of each vector component,
+separately. A zero mean vector does not imply zero mean speed.
+
+`--voxel-size` is the cell edge in converted mm, or source units if unknown.
+Cells are anchored at zero and use floor division, including negative positions.
+Only occupied cells are allocated. Memory scales with sample count; the XLSX
+reader additionally retains its shared-string table. Exports contain little-endian
+float32 samples, sparse voxel records, static web assets and `meta.json` with a
+source SHA-256, unit/axis choices, source URL and attribution. Existing output
+directories are refused. The viewer needs HTTP serving and network access to
+the pinned Three.js CDN, as do the other viewers.
+
+#### Circle of Willis example
+
+[Haidour et al. (Nature Methods, 2026)](https://www.nature.com/articles/s41592-026-03314-4)
+provide [two macaque workbooks and a MATLAB loader](https://doi.org/10.5281/zenodo.23056937)
+under CC BY 4.0. The published loader identifies the seven columns, but does not
+explicitly label the exported velocity units. Keep units unverified until source
+documentation or the authors confirm them; the example preserves source XYZ.
+The voxel edge below is a visualization choice in source units, not a claim of
+physical resolution.
+
+```bash
+mkdir -p data/circle-of-willis
+curl --fail --location \
+  https://zenodo.org/api/records/23056937/files/Raw_Data_tracking_Macaque_2.xlsx/content \
+  -o data/circle-of-willis/Raw_Data_tracking_Macaque_2.xlsx
+uv run --frozen --extra point-cloud ultratrace-ulm point-cloud \
+  --input data/circle-of-willis/Raw_Data_tracking_Macaque_2.xlsx \
+  --output-dir outputs/circle-of-willis-macaque-2 \
+  --position-unit unknown --velocity-unit unknown --axes x y z --voxel-size 0.154 \
+  --source-url https://doi.org/10.5281/zenodo.23056937 \
+  --attribution 'Nabil Haidour et al. (2026), Circle of Willis dataset, CC BY 4.0' \
+  --unit-note 'Units unverified; source XYZ preserved without anatomical registration.'
+uv run --frozen --extra point-cloud python -m http.server 8080 --bind 127.0.0.1 \
+  --directory outputs/circle-of-willis-macaque-2
+```
+
+Verified Macaque 2 input MD5: `504ba1c5611e4ca0b861704758a5d038` (Zenodo checksum).
+It yields 114,799 samples and 48,796 occupied voxels with these settings.
+No IDs or timestamps are supplied, so this export has no trajectory animation,
+track-length filters, or trajectory-based branch-flow fractions. The release
+does not contain raw channel IQ and cannot validate beamforming or localization.
 
 ### launcher
 
@@ -274,7 +351,7 @@ This writes `index.html` + `viewers.json`. Each `--viewer` is
 Every viewer bundle is static — serve its directory with any file server:
 
 ```bash
-cd outputs/viewer && python3 -m http.server 8080   # http://localhost:8080
+uv run --frozen python -m http.server 8080 --bind 127.0.0.1 --directory outputs/viewer   # http://localhost:8080
 ```
 
 ## Tests
@@ -283,22 +360,27 @@ The CPU suite uses small synthetic H5 files and needs neither CUDA nor the
 96 GB sample:
 
 ```bash
-uv sync --frozen
-uv run --frozen python -m unittest discover -s tests -v
+uv sync --frozen --extra point-cloud
+uv run --frozen --extra point-cloud python -m unittest discover -s tests -v
+node --test tests/test_point_cloud_viewer.mjs
 ```
 
 It covers acquisition boundaries, interrupted beamforming, resume compatibility,
 TGC reuse, subset selection, CLI export, viewer mapping, and GPU-compounding
 layout through a CPU stand-in. Chunking checks also cover frame ordering,
 uneven batches, noise removal, buffer lifetimes, and CLI validation before any
-download or output write. GitHub Actions runs it on Python 3.10 and 3.14.
+download or output write. Point-cloud tests cover CSV/XLSX parsing, explicit units
+and axis mapping, supplied speeds, sparse density aggregation and binary export.
+Node tests cover the viewer's binary decoding and color scales. GitHub Actions
+runs these checks on Python 3.10 and 3.14. Without the optional `point-cloud`
+extra, only the XLSX-specific tests are skipped.
 
 On a CUDA host, also compare real MACH/CuPy compounding with host summation and
 compare chunked execution against that reference:
 
 ```bash
 uv sync --frozen --extra mach-cuda12
-ULM_TEST_CUDA=1 .venv/bin/python -m unittest tests.test_beamform_compound -v
+ULM_TEST_CUDA=1 uv run --frozen --extra mach-cuda12 python -m unittest tests.test_beamform_compound -v
 ```
 
 Use `mach-cuda13` for a CUDA 13 host. The real CUDA test is skipped unless

@@ -24,6 +24,7 @@ jobs:
         with:
           version: '0.11.7'
           python-version: ${{ matrix.python }}
-      - run: uv sync --frozen
-      - run: uv run --frozen python -m unittest discover -s tests -v
-      - run: uv run --frozen ultratrace-ulm doctor
+      - run: uv sync --frozen --extra point-cloud
+      - run: uv run --frozen --extra point-cloud python -m unittest discover -s tests -v
+      - run: node --test tests/test_point_cloud_viewer.mjs
+      - run: uv run --frozen --extra point-cloud ultratrace-ulm doctor
