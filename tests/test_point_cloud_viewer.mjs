@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {decodePoints, decodeVoxels, colorsFor} from '../ultratrace_ulm/web/point_cloud_viewer/data.mjs';
+import {decodePoints, decodeVoxels, colorsFor, linearColors} from '../ultratrace_ulm/web/point_cloud_viewer/data.mjs';
 
 test('point decoding preserves supplied speed and signed velocity', () => {
   const data = decodePoints(new Float32Array([1, 2, 3, 9, -3, 4, 0]).buffer, 1);
@@ -36,4 +36,12 @@ test('speed legend uses supplied magnitude and zero range stays finite', () => {
   assert.equal(colorsFor(data, 'speed').max, 9);
   data.speeds[0] = 0;
   assert.ok([...colorsFor(data, 'speed').colors].every(Number.isFinite));
+});
+
+test('CSS sRGB legend colors are converted for Three.js linear vertex attributes', () => {
+  const input = new Float32Array([0, .04045, .5, 1]);
+  const colors = linearColors(input);
+  const expected = [0, .0031308, .21404114, 1];
+  expected.forEach((value, i) => assert.ok(Math.abs(colors[i] - value) < 1e-7));
+  assert.equal(input[2], .5, 'the sRGB palette remains available for labels');
 });

@@ -1,8 +1,10 @@
 import contextlib
 import hashlib
 import io
+import importlib.util
 import json
 import zipfile
+from unittest import skipUnless
 
 import numpy as np
 
@@ -19,7 +21,8 @@ def write_xlsx(path, *, extra_sheet=False, formula=False):
         sheets += '<sheet name="Other" sheetId="2" r:id="rId2"/>'
     with zipfile.ZipFile(path, 'w') as z:
         z.writestr('[Content_Types].xml', '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
-                   '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/></Types>')
+                   '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+                   '<Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/></Types>')
         z.writestr('xl/workbook.xml', f'<workbook xmlns="{ns}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>{sheets}</sheets></workbook>')
         z.writestr('xl/_rels/workbook.xml.rels', '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
                    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'
@@ -48,11 +51,13 @@ class PointCloudTests(FileTestCase):
             points = load_points(self.csv(prefix + '1,2,3,9,3,4,0\n'))
             np.testing.assert_array_equal(points, [[1, 2, 3, 9, 3, 4, 0]])
 
+    @skipUnless(importlib.util.find_spec('openpyxl'), 'Install the point-cloud extra for XLSX tests')
     def test_xlsx_numeric_shared_strings_and_incorrect_dimensions(self):
         path = self.root / 'points.xlsx'
         write_xlsx(path)
         np.testing.assert_array_equal(load_points(path), [[-2.5, 1, 2, 9, 3, 4, 0]])
 
+    @skipUnless(importlib.util.find_spec('openpyxl'), 'Install the point-cloud extra for XLSX tests')
     def test_xlsx_requires_selection_when_multiple_sheets(self):
         path = self.root / 'points.xlsx'
         write_xlsx(path, extra_sheet=True)
@@ -62,6 +67,7 @@ class PointCloudTests(FileTestCase):
         with self.assertRaisesRegex(ValueError, 'sheet'):
             load_points(path, sheet='Missing')
 
+    @skipUnless(importlib.util.find_spec('openpyxl'), 'Install the point-cloud extra for XLSX tests')
     def test_formula_rejected_even_with_cached_numeric_value(self):
         path = self.root / 'points.xlsx'
         write_xlsx(path, formula=True)

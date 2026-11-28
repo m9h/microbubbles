@@ -302,9 +302,38 @@ def cmd_doctor(args: argparse.Namespace) -> None:
     print(f"scipy: {scipy.__version__}")
 
 
+def cmd_point_cloud(args: argparse.Namespace) -> None:
+    from .point_cloud import export_point_cloud
+
+    meta = export_point_cloud(
+        Path(args.input), Path(args.output_dir), position_unit=args.position_unit,
+        velocity_unit=args.velocity_unit, voxel_size=args.voxel_size,
+        axes=args.axes, signs=args.signs, sheet=args.sheet, source_url=args.source_url,
+        attribution=args.attribution, unit_note=args.unit_note,
+    )
+    print(f"Exported {meta['point_count']} samples and {meta['voxel_count']} occupied voxels to {args.output_dir}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="ultratrace-ulm")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser('point-cloud', help='Import sampled positions/velocities into a static 3D viewer.')
+    p.add_argument('--input', required=True, help='CSV or XLSX: X,Y,Z,Vmag,Vx,Vy,Vz.')
+    p.add_argument('--output-dir', required=True, help='New viewer directory; existing directories are refused.')
+    p.add_argument('--position-unit', required=True, choices=['m', 'cm', 'mm', 'um', 'unknown'])
+    p.add_argument('--velocity-unit', required=True, choices=['m/s', 'cm/s', 'mm/s', 'um/s', 'unknown'])
+    p.add_argument('--axes', nargs=3, required=True, choices=['x', 'y', 'z'],
+                   help='Source axes used for output X Y Z, e.g. z x y. Must be a permutation.')
+    p.add_argument('--signs', nargs=3, type=int, choices=[-1, 1], default=[1, 1, 1],
+                   help='Signs for output X Y Z, applied to positions and velocity vectors.')
+    p.add_argument('--voxel-size', required=True, type=float,
+                   help='Cubic voxel edge in mm after conversion, or source units when unknown.')
+    p.add_argument('--sheet', default=None, help='Required for workbooks with multiple worksheets.')
+    p.add_argument('--source-url', default='')
+    p.add_argument('--attribution', default='')
+    p.add_argument('--unit-note', default='', help='Evidence or assumptions behind the chosen units and axes.')
+    p.set_defaults(func=cmd_point_cloud)
 
     p = sub.add_parser(
         "download",

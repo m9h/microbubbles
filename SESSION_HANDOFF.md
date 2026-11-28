@@ -1,7 +1,34 @@
-# Development handoff — reviewed 2026-10-28 (America/Los_Angeles)
+# Development handoff — reviewed 2026-11-27 (America/Los_Angeles)
 
 Originally saved before a system reboot; updated after resuming development.
 Read this file, `ROADMAP.md`, and `BENCHMARKS.md` before continuing.
+
+## November 27 update
+
+- Upstream remains at `ae169ea` (July 31); the fork already contains it.
+- Merged `gb10-archive-timings` (`caa8840`) into main and pushed it, plus
+  `e9d1bb6` qualifying RSS/timing conclusions. Raw rerun reports are now archived.
+  Larger unchunked timings are about 0.23 s; the cause of the earlier slower
+  result is not established. No CUDA run was performed on this Mac.
+- User approved a point-cloud importer and explicitly reiterated red–green TDD
+  and use of uv. Feature branch: `point-cloud-import`. Initial red tests:
+  `f710599`; both Python import and JS decoder tests failed before implementation.
+- `point-cloud` accepts CSV or optional XLSX (`uv sync --extra point-cloud`),
+  requires explicit CLI units and axis mapping, preserves supplied speeds and
+  vectors, and exports sparse density plus static speed/direction views.
+- The Macaque 2 Zenodo workbook was checked against its MD5 and imported locally:
+  114,799 samples / 48,796 voxels at 0.154 source-unit spacing. Units remain
+  unverified and labeled accordingly. No track IDs, timestamps, raw channel IQ,
+  anatomical registration, or physiological flow estimates are inferred.
+- Local demo: `outputs/circle-of-willis-macaque-2/` (gitignored). Source workbook
+  is in `/private/tmp/Raw_Data_tracking_Macaque_2.xlsx`; README includes a durable
+  download/reproduction command and attribution. The source dataset is CC BY 4.0,
+  separate from the software's MIT license.
+- Validation: 57 Python tests (55 passing, 2 CUDA skips); Node decoder/color
+  tests; live Chrome checks of density, supplied speed, direction, and rotation.
+  A second red–green cycle corrects linear/sRGB vertex colors to match the legend.
+
+The sections below retain earlier development/review history.
 
 ## Repository and current state
 
@@ -16,7 +43,7 @@ Read this file, `ROADMAP.md`, and `BENCHMARKS.md` before continuing.
 - Frame batching is merged in [PR #2](https://github.com/m9h/microbubbles/pull/2);
   the benchmark harness is merged in [PR #3](https://github.com/m9h/microbubbles/pull/3).
 - GitHub Actions passed on Python 3.10 and 3.14 for `95f8b0f`.
-- No sample dataset has been downloaded. The only manual benchmark invocation
+- No raw 96 GB sample dataset has been downloaded. The only manual benchmark invocation
   on this Mac produced an expected missing-CUDA failure report in `/private/tmp`.
 
 ## User direction
@@ -29,8 +56,8 @@ GitHub issues are disabled; `ROADMAP.md` records the milestones.
 The latest technical question compared the Kidger SciML ecosystem with SCICO.
 The response was an architecture recommendation, not an accepted migration plan.
 No JAX, Equinox, Optimistix, Diffrax, Lineax, or SCICO migration has been started.
-The latest user request is to check the other agent's updates and merge the new
-branch. No numerical backend migration has been started.
+The latest user request is to implement the November 27 plan above with
+red–green TDD and uv. No numerical backend migration has been started.
 
 ## Completed foundation (PR #1, merged)
 
@@ -173,15 +200,16 @@ git fetch origin
 gh pr view 4 --repo m9h/microbubbles
 ```
 
-Read `ROADMAP.md` for the committed sequence. Its next step is archiving the GB10
-reports and collecting stable CUDA timings; the tiled-SVD/JAX experiment above is the later recommendation
+Read `ROADMAP.md` for the committed sequence. The GB10 rerun is now archived;
+a second CUDA host and allocations outside CuPy remain unmeasured. The tiled-SVD/JAX experiment above is the later recommendation
 from the architecture discussion, not a completed change to that sequence.
 
 For CPU verification when resuming implementation:
 
 ```bash
-uv sync --frozen
-uv run --frozen python -m unittest discover -s tests -v
+uv sync --frozen --extra point-cloud
+uv run --frozen --extra point-cloud python -m unittest discover -s tests -v
+node --test tests/test_point_cloud_viewer.mjs
 uv run --frozen ultratrace-ulm doctor
 ```
 

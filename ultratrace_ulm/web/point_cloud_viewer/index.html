@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microbubble point cloud</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js","three/addons/":"https://unpkg.com/three@0.164.1/examples/jsm/"}}</script>
+</head>
+<body>
+  <main>
+    <div id="viewport" aria-label="Rotatable three-dimensional microbubble point cloud"></div>
+    <section id="panel">
+      <p class="eyebrow">ULTRATRACE / SAMPLED FLOW</p>
+      <h1>Microbubble point cloud</h1>
+      <p id="status" role="status">Loading samples…</p>
+      <label>Display <select id="mode" disabled><option value="density">Sample density</option><option value="speed">Supplied speed</option><option value="direction">Velocity direction</option></select></label>
+      <label>Point size <input id="size" type="range" min="1" max="8" step=".5" value="2"></label>
+      <button id="reset" type="button" disabled>Reset view</button>
+      <div id="scale" aria-hidden="true"></div>
+      <p id="legend"></p>
+      <p id="units"></p>
+      <p id="axes"></p>
+      <p id="bounds"></p>
+      <p id="note"></p>
+      <p class="muted">Static samples. Track IDs and acquisition times are unavailable. Density counts supplied samples per voxel.</p>
+      <p class="muted">Drag to rotate · Scroll to zoom · Right-drag to pan</p>
+      <p id="attribution"></p>
+      <a id="source" hidden target="_blank" rel="noopener noreferrer">Source dataset</a>
+    </section>
+  </main>
+  <script type="module">
+    import('./app.js').catch(error => { document.getElementById('status').textContent = `Unable to load viewer: ${error.message}. Check network access to the Three.js CDN.`; });
+  </script>
+</body>
+</html>
