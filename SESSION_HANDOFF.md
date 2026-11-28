@@ -99,7 +99,7 @@ been performed in this local session (Darwin arm64 without CUDA).
 ## CUDA benchmark harness — merged; GB10 results reported
 
 - Red tests committed at `d3c4fd2` before implementing the benchmark module.
-- Command: `.venv/bin/python -m ultratrace_ulm.benchmark --output outputs/cuda-benchmark.json`.
+- Command: `uv run --frozen --extra mach-cuda12 python -m ultratrace_ulm.benchmark --output outputs/cuda-benchmark.json`.
 - Deterministic configurable synthetic IQ, full fixture/config/software/device
   provenance, isolated subprocesses, synchronized warm-up and repeat timings.
 - A separate memory pass records CuPy pool live/reserved peaks without adding
@@ -217,7 +217,7 @@ On a supported CUDA machine, validate the real beamformer:
 
 ```bash
 uv sync --frozen --extra mach-cuda12
-ULM_TEST_CUDA=1 .venv/bin/python -m unittest tests.test_beamform_compound tests.test_benchmark -v
+ULM_TEST_CUDA=1 uv run --frozen --extra mach-cuda12 python -m unittest tests.test_beamform_compound tests.test_benchmark -v
 ```
 
 Use `mach-cuda13` instead for a CUDA 13 host. Do not count CPU stand-ins as CUDA

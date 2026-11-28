@@ -47,7 +47,7 @@ track viewer:
 
 ```bash
 uv run ultratrace-ulm run --spatial-tgc --frame-rate 222
-cd outputs/viewer && python3 -m http.server 8080   # open http://localhost:8080
+uv run --frozen python -m http.server 8080 --bind 127.0.0.1 --directory outputs/viewer   # open http://localhost:8080
 ```
 
 Already have a beamformed file? Skip download and beamforming:
@@ -158,7 +158,7 @@ in isolated processes and records synchronized timings, CuPy allocation peaks,
 host RSS, numerical differences and hardware/software provenance as JSON:
 
 ```bash
-.venv/bin/python -m ultratrace_ulm.benchmark \
+uv run --frozen --extra mach-cuda12 python -m ultratrace_ulm.benchmark \
   --output outputs/cuda-benchmark.json --chunks 1 2 4 8
 ```
 
@@ -237,7 +237,7 @@ ultratrace-ulm track-viewer \
   --tracks outputs/tracks_smoothed.pkl \
   --output-dir outputs/viewer \
   --min-length 35 --beamformed beamformed.h5
-cd outputs/viewer && python3 -m http.server 8080
+uv run --frozen python -m http.server 8080 --bind 127.0.0.1 --directory outputs/viewer
 ```
 
 `--beamformed` is optional and only used to sample per-point B-mode intensity.
@@ -253,7 +253,7 @@ ultratrace-ulm volume \
   --beamformed beamformed.h5 \
   --tracks outputs/tracks_smoothed.pkl \
   --output-dir outputs/volume
-cd outputs/volume && python3 -m http.server 8080
+uv run --frozen python -m http.server 8080 --bind 127.0.0.1 --directory outputs/volume
 ```
 
 ### point-cloud
@@ -270,7 +270,7 @@ uv sync --frozen --extra point-cloud
 uv run --frozen --extra point-cloud ultratrace-ulm point-cloud \
   --input samples.xlsx --output-dir outputs/points \
   --position-unit mm --velocity-unit mm/s --axes x y z --voxel-size 0.15
-uv run --frozen python -m http.server 8080 --bind 127.0.0.1 --directory outputs/points
+uv run --frozen --extra point-cloud python -m http.server 8080 --bind 127.0.0.1 --directory outputs/points
 ```
 
 Choose units from verified source documentation. Position units `m`, `cm`, `mm`,
@@ -319,7 +319,7 @@ uv run --frozen --extra point-cloud ultratrace-ulm point-cloud \
   --source-url https://doi.org/10.5281/zenodo.23056937 \
   --attribution 'Nabil Haidour et al. (2026), Circle of Willis dataset, CC BY 4.0' \
   --unit-note 'Units unverified; source XYZ preserved without anatomical registration.'
-uv run --frozen python -m http.server 8080 --bind 127.0.0.1 \
+uv run --frozen --extra point-cloud python -m http.server 8080 --bind 127.0.0.1 \
   --directory outputs/circle-of-willis-macaque-2
 ```
 
@@ -351,7 +351,7 @@ This writes `index.html` + `viewers.json`. Each `--viewer` is
 Every viewer bundle is static — serve its directory with any file server:
 
 ```bash
-cd outputs/viewer && python3 -m http.server 8080   # http://localhost:8080
+uv run --frozen python -m http.server 8080 --bind 127.0.0.1 --directory outputs/viewer   # http://localhost:8080
 ```
 
 ## Tests
@@ -380,7 +380,7 @@ compare chunked execution against that reference:
 
 ```bash
 uv sync --frozen --extra mach-cuda12
-ULM_TEST_CUDA=1 .venv/bin/python -m unittest tests.test_beamform_compound -v
+ULM_TEST_CUDA=1 uv run --frozen --extra mach-cuda12 python -m unittest tests.test_beamform_compound -v
 ```
 
 Use `mach-cuda13` for a CUDA 13 host. The real CUDA test is skipped unless
