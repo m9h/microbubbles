@@ -276,6 +276,28 @@ def validate_chunk_count(n_chunks: int) -> int:
     return count
 
 
+def _tx_arrivals(cp, rx_coords_cp, scan_coords_cp, tx_delays_full, inv_c, workspace_bytes):
+    num_angles = tx_delays_full.shape[0]
+    n_scan = scan_coords_cp.shape[0]
+    tx_arrivals_all = cp.empty((num_angles, n_scan), dtype=cp.float32)
+    # Allow eight float32 values per scan-point/receiver pair for the
+    # coordinate difference, norm intermediates and delayed distances.
+    # This budgets array payloads; allocator rounding and persistent arrays
+    # (including the returned arrivals) are outside the scratch budget.
+    chunk = index(workspace_bytes) // (32 * rx_coords_cp.shape[0])
+    if chunk < 1:
+        raise ValueError("Transmit workspace must fit at least one scan point")
+    for s0 in range(0, n_scan, chunk):
+        s1 = min(s0 + chunk, n_scan)
+        dc = cp.linalg.norm(
+            rx_coords_cp[cp.newaxis, :, :] - scan_coords_cp[s0:s1, cp.newaxis, :], axis=2
+        ) * inv_c
+        for a in range(num_angles):
+            tx_arrivals_all[a, s0:s1] = cp.min(tx_delays_full[a, cp.newaxis, :] + dc, axis=1)
+        del dc
+    return tx_arrivals_all
+
+
 def beamform_iq(
     iq_frames: np.ndarray,  # (loops, angles, rows, cols, time) complex
     tx_delays: np.ndarray,  # (angles, channels) seconds
@@ -283,6 +305,7 @@ def beamform_iq(
     config: NeutralConfig,
     *,
     n_chunks: int = 1,
+    tx_workspace_bytes: int = 32 * 1024**2,
 ) -> tuple[np.ndarray, Grid]:
     """Beamform neutral IQ with the mach experimental kernel.
 
@@ -290,6 +313,7 @@ def beamform_iq(
     ``(frames, elev, z, x)`` complex64 and ``grid`` arrays are ``(z, elev, x)``.
 
     ``n_chunks`` splits the useful frames into balanced, nonempty GPU batches.
+    tx_workspace_bytes budgets transmit-distance scratch arrays across receivers.
     Preprocessing (including noise-frame removal) runs once. The imaging grid
     and transmit arrivals are shared, while IQ and image buffers hold only one
     batch. Host memory still holds the complete input and returned compound.
@@ -358,17 +382,8 @@ def beamform_iq(
     # Transmit-wave arrival per scan point and angle, computed in scan-point
     # chunks so the full (n_scan, n_rx) distance matrix is never materialized.
     n_scan = scan_coords_cp.shape[0]
-    inv_c = 1.0 / float(config.speed_of_sound_m_s)
-    tx_arrivals_all = cp.empty((num_angles, n_scan), dtype=cp.float32)
-    chunk = 200000
-    for s0 in range(0, n_scan, chunk):
-        s1 = min(s0 + chunk, n_scan)
-        dc = cp.linalg.norm(
-            rx_coords_cp[cp.newaxis, :, :] - scan_coords_cp[s0:s1, cp.newaxis, :], axis=2
-        ) * inv_c
-        for a in range(num_angles):
-            tx_arrivals_all[a, s0:s1] = cp.min(tx_delays_full[a, cp.newaxis, :] + dc, axis=1)
-        del dc
+    tx_arrivals_all = _tx_arrivals(cp, rx_coords_cp, scan_coords_cp, tx_delays_full,
+                                   1.0 / float(config.speed_of_sound_m_s), tx_workspace_bytes)
 
     compound = np.empty(
         (num_frames, grid.height_pixels, grid.depth_pixels, grid.width_pixels),
